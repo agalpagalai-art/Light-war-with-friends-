@@ -6,78 +6,14 @@
 <meta name="theme-color" content="#05060f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Light War - Camera Laser Battle</title>
+<title>Light War - Tactical Handcam Laser Battle</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{margin:0;padding:0;height:100%;background:#05060f;color:#e8ecff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
 #app{position:fixed;top:0;left:0;right:0;bottom:0}
 .hide{display:none!important}
-.screen{position:absolute;top:0;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 18px 30px;text-align:center}
-.logo{font-size:44px;font-weight:900;letter-spacing:4px;margin-top:6vh;color:#fff;text-shadow:0 0 14px #00e5ff,0 0 30px #00e5ff}
-.logo span{color:#ff2e63;text-shadow:0 0 14px #ff2e63,0 0 30px #ff2e63}
-.tag{color:#8f98c9;margin:6px 0 22px;font-size:14px}
-.login-card{max-width:360px;margin:10px auto 0;padding:26px 20px;border-radius:18px;background:rgba(12,16,48,0.92);border:2px solid #263063;box-shadow:0 0 28px rgba(0,229,255,0.18)}
-.login-user{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;padding:6px 14px;border-radius:20px;background:#0c1030;border:1px solid #00e5ff;color:#00e5ff;font-size:13px;font-weight:700}
-input[type=text],input{display:block;width:100%;max-width:340px;margin:10px auto;padding:14px;border-radius:12px;border:2px solid #263063;background:#0c1030;color:#fff;font-size:17px;text-align:center;outline:none;-webkit-user-select:text;user-select:text}
-input:focus{border-color:#00e5ff}
-#codeIn{letter-spacing:6px;text-transform:uppercase;font-weight:700}
-.btn{display:block;width:100%;max-width:340px;margin:10px auto;padding:14px;border-radius:12px;border:2px solid #00e5ff;background:transparent;color:#00e5ff;font-size:17px;font-weight:800;letter-spacing:1px;cursor:pointer}
-.btn.pri{background:#00e5ff;color:#05060f}
-.btn.red{border-color:#ff2e63;color:#ff2e63}
-.btn.small{display:inline-block;width:auto;padding:8px 14px;font-size:13px;margin:4px}
-.btn:active{opacity:.7}
-.or{color:#6b74a8;margin:14px 0 4px;font-size:13px}
-.small{color:#6b74a8;font-size:12px;max-width:340px;margin:16px auto 0;line-height:1.5}
-#banner{position:absolute;top:0;left:0;right:0;z-index:50;background:#ff2e63;color:#fff;padding:10px 14px;font-size:13px;text-align:center}
-#toast{position:fixed;left:50%;bottom:90px;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;border:1px solid #00e5ff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:99;max-width:86%;text-align:center;display:none}
-.roomcode{font-size:46px;font-weight:900;letter-spacing:8px;color:#00e5ff;text-shadow:0 0 12px #00e5ff;margin:8px 0}
-#prevWrap{width:150px;height:200px;margin:8px auto;border-radius:14px;overflow:hidden;border:2px solid #263063;background:#000}
-video{background:#000}
-#prevVideo{width:100%;height:100%;object-fit:cover}
-.plist{max-width:360px;margin:10px auto;text-align:left}
-.prow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:10px 12px;margin:6px 0;border-radius:10px;background:#0c1030;border:1px solid #1b2350;font-size:15px}
-.dot{width:14px;height:14px;border-radius:50%;margin-right:10px;-webkit-flex-shrink:0;flex-shrink:0}
-.dot.red{background:#ff2e63;box-shadow:0 0 8px #ff2e63}
-.dot.blue{background:#2e8bff;box-shadow:0 0 8px #2e8bff}
-.pname{-webkit-flex:1;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.badge{font-size:10px;color:#8f98c9;margin-left:6px}
-.sel{margin:6px auto;color:#8f98c9;font-size:13px}
-.sel button{margin:3px;padding:7px 12px;border-radius:8px;border:1px solid #263063;background:#0c1030;color:#8f98c9;font-size:13px}
-.sel button.on{border-color:#00e5ff;color:#00e5ff}
-
-/* GAME */
-#game{padding:0;overflow:hidden;background:#000}
-#mainVideo{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
-#mainVideo.mirror{-webkit-transform:scaleX(-1);transform:scaleX(-1)}
-#waitVid{position:absolute;top:45%;left:0;right:0;text-align:center;color:#8f98c9;font-size:15px}
-#cross{position:absolute;top:50%;left:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border:2px solid rgba(0,229,255,.9);border-radius:50%;box-shadow:0 0 10px #00e5ff,inset 0 0 10px rgba(0,229,255,.4);pointer-events:none}
-#cross:before,#cross:after{content:"";position:absolute;background:#00e5ff}
-#cross:before{left:50%;top:-14%;width:2px;height:128%;margin-left:-1px}
-#cross:after{top:50%;left:-14%;height:2px;width:128%;margin-top:-1px}
-#cross.hit{border-color:#ff2e63;box-shadow:0 0 18px #ff2e63}
-#flash{position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 50% 80%,rgba(0,229,255,.55),rgba(0,0,0,0) 60%);opacity:0;pointer-events:none}
-#hurt{position:absolute;top:0;left:0;right:0;bottom:0;box-shadow:inset 0 0 120px 30px rgba(255,0,60,.9);opacity:0;pointer-events:none}
-#beam{position:absolute;left:50%;bottom:20%;width:6px;height:30%;margin-left:-3px;background:linear-gradient(to top,rgba(0,229,255,0),#00e5ff);box-shadow:0 0 14px #00e5ff;opacity:0;pointer-events:none;-webkit-transform-origin:50% 100%;transform-origin:50% 100%}
-.anim{-webkit-animation:fl .25s ease-out;animation:fl .25s ease-out}
-@-webkit-keyframes fl{0%{opacity:1}100%{opacity:0}}
-@keyframes fl{0%{opacity:1}100%{opacity:0}}
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#05060f">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>Light War - Realistic Camera Laser Battle</title>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-html,body{margin:0;padding:0;height:100%;background:#05060f;color:#e8ecff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
-#app{position:fixed;top:0;left:0;right:0;bottom:0}
-.hide{display:none!important}
-.screen{position:absolute;top:0;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 18px 30px;text-align:center}
-.logo{font-size:44px;font-weight:900;letter-spacing:4px;margin-top:6vh;color:#fff;text-shadow:0 0 14px #00e5ff,0 0 30px #00e5ff}
+.screen{position:absolute;top:0;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 18px 34px;text-align:center}
+.logo{font-size:44px;font-weight:900;letter-spacing:4px;margin-top:5vh;color:#fff;text-shadow:0 0 14px #00e5ff,0 0 30px #00e5ff}
 .logo span{color:#ff2e63;text-shadow:0 0 14px #ff2e63,0 0 30px #ff2e63}
 .tag{color:#8f98c9;margin:6px 0 22px;font-size:14px}
 .login-card{max-width:360px;margin:10px auto 0;padding:26px 20px;border-radius:18px;background:rgba(12,16,48,0.92);border:2px solid #263063;box-shadow:0 0 28px rgba(0,229,255,0.18)}
@@ -115,29 +51,35 @@ video{background:#000}
 #shakeWrap.shaking{-webkit-animation:camshake .14s ease-out;animation:camshake .14s ease-out}
 @-webkit-keyframes camshake{
   0%{-webkit-transform:translate(0,0) rotate(0deg)}
-  20%{-webkit-transform:translate(-5px,6px) rotate(-0.8deg)}
-  45%{-webkit-transform:translate(4px,-4px) rotate(0.6deg)}
-  75%{-webkit-transform:translate(-2px,2px) rotate(-0.3deg)}
+  20%{-webkit-transform:translate(-6px,6px) rotate(-0.9deg)}
+  45%{-webkit-transform:translate(5px,-5px) rotate(0.7deg)}
+  75%{-webkit-transform:translate(-2px,3px) rotate(-0.3deg)}
   100%{-webkit-transform:translate(0,0) rotate(0deg)}
 }
 @keyframes camshake{
   0%{transform:translate(0,0) rotate(0deg)}
-  20%{transform:translate(-5px,6px) rotate(-0.8deg)}
-  45%{transform:translate(4px,-4px) rotate(0.6deg)}
-  75%{transform:translate(-2px,2px) rotate(-0.3deg)}
+  20%{transform:translate(-6px,6px) rotate(-0.9deg)}
+  45%{transform:translate(5px,-5px) rotate(0.7deg)}
+  75%{transform:translate(-2px,3px) rotate(-0.3deg)}
   100%{transform:translate(0,0) rotate(0deg)}
 }
 
 #mainVideo{position:absolute;top:-2%;left:-2%;width:104%;height:104%;object-fit:cover;-webkit-transition:-webkit-transform .18s;transition:transform .18s}
 #mainVideo.mirror{-webkit-transform:scaleX(-1);transform:scaleX(-1)}
 #waitVid{position:absolute;top:45%;left:0;right:0;text-align:center;color:#8f98c9;font-size:15px}
-#cross{position:absolute;top:50%;left:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border:2px solid rgba(0,229,255,.9);border-radius:50%;box-shadow:0 0 10px #00e5ff,inset 0 0 10px rgba(0,229,255,.4);pointer-events:none;z-index:11;-webkit-transition:all .12s;transition:all .12s}
-#cross:before,#cross:after{content:"";position:absolute;background:#00e5ff}
-#cross:before{left:50%;top:-14%;width:2px;height:128%;margin-left:-1px}
-#cross:after{top:50%;left:-14%;height:2px;width:128%;margin-top:-1px}
-#cross.hit{border-color:#ff2e63;box-shadow:0 0 18px #ff2e63}
-#cross.ads{opacity:0.4}
-#flash{position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 54% 72%,rgba(255,220,110,.65),rgba(255,140,30,.22) 25%,rgba(0,0,0,0) 60%);opacity:0;pointer-events:none;z-index:14}
+
+/* Tactical Crosshair */
+#cross{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;pointer-events:none;z-index:11;-webkit-transition:all .12s;transition:all .12s}
+#cross .tick{position:absolute;background:rgba(255,255,255,.92);box-shadow:0 0 6px rgba(0,0,0,.85);border-radius:2px}
+#cross .t-top{left:50%;top:0;width:2px;height:12px;margin-left:-1px}
+#cross .t-bot{left:50%;bottom:0;width:2px;height:12px;margin-left:-1px}
+#cross .t-left{top:50%;left:0;height:2px;width:12px;margin-top:-1px}
+#cross .t-right{top:50%;right:0;height:2px;width:12px;margin-top:-1px}
+#cross .t-dot{left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#ff2e63;box-shadow:0 0 6px #ff2e63}
+#cross.hit .tick{background:#ff2e63;box-shadow:0 0 12px #ff2e63}
+#cross.ads{opacity:0.35}
+
+#flash{position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 56% 64%,rgba(255,220,120,.65),rgba(255,140,30,.22) 24%,rgba(0,0,0,0) 58%);opacity:0;pointer-events:none;z-index:14}
 #hurt{position:absolute;top:0;left:0;right:0;bottom:0;box-shadow:inset 0 0 120px 30px rgba(255,0,60,.9);opacity:0;pointer-events:none;z-index:20}
 .anim{-webkit-animation:fl .2s ease-out;animation:fl .2s ease-out}
 @-webkit-keyframes fl{0%{opacity:1}100%{opacity:0}}
@@ -160,50 +102,49 @@ video{background:#000}
 #scope.holo .dotc{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid #ff2e63;border-radius:50%;box-shadow:0 0 10px #ff2e63}
 #scope.holo .dotc:after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#ff2e63}
 
-/* First-person Weapon & Hands Container */
-#gunWrap{position:absolute;right:8%;bottom:-14px;width:54%;max-width:460px;pointer-events:none;z-index:12;-webkit-transform-origin:75% 85%;transform-origin:75% 85%;will-change:transform}
-#gunview svg{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.78))}
-#muzzleFlashSvg{position:absolute;left:18%;top:12%;width:90px;height:90px;pointer-events:none;opacity:0;-webkit-transform:translate(-50%,-50%) scale(.4);transform:translate(-50%,-50%) scale(.4)}
+/* First-person Handcam Weapon Container */
+#gunWrap{position:absolute;left:54%;bottom:-12px;width:44%;max-width:340px;-webkit-transform:translateX(-42%);transform:translateX(-42%);pointer-events:none;z-index:12;-webkit-transform-origin:52% 88%;transform-origin:52% 88%;will-change:transform}
+#gunview svg{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.85))}
+#muzzleFlashSvg{position:absolute;left:46%;top:18%;width:78px;height:78px;pointer-events:none;opacity:0;-webkit-transform:translate(-50%,-50%) scale(.4);transform:translate(-50%,-50%) scale(.4)}
 #muzzleFlashSvg.boom{-webkit-animation:mboom .11s ease-out;animation:mboom .11s ease-out}
 @-webkit-keyframes mboom{0%{opacity:1;-webkit-transform:translate(-50%,-50%) scale(1.25) rotate(12deg)}100%{opacity:0;-webkit-transform:translate(-50%,-50%) scale(.5) rotate(-8deg)}}
 @keyframes mboom{0%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(12deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(-8deg)}}
 
 #gunWrap.rc{-webkit-animation:rcl .14s cubic-bezier(.1,.8,.2,1);animation:rcl .14s cubic-bezier(.1,.8,.2,1)}
 @-webkit-keyframes rcl{
-  0%{-webkit-transform:translate(0,0) rotate(0deg)}
-  25%{-webkit-transform:translate(10px,22px) rotate(-6.5deg) scale(1.04)}
-  60%{-webkit-transform:translate(3px,8px) rotate(-2deg)}
-  100%{-webkit-transform:translate(0,0) rotate(0deg)}
+  0%{-webkit-transform:translateX(-42%) translate(0,0) rotate(0deg)}
+  25%{-webkit-transform:translateX(-42%) translate(6px,18px) rotate(-5.5deg) scale(1.04)}
+  60%{-webkit-transform:translateX(-42%) translate(2px,6px) rotate(-1.8deg)}
+  100%{-webkit-transform:translateX(-42%) translate(0,0) rotate(0deg)}
 }
 @keyframes rcl{
-  0%{transform:translate(0,0) rotate(0deg)}
-  25%{transform:translate(10px,22px) rotate(-6.5deg) scale(1.04)}
-  60%{transform:translate(3px,8px) rotate(-2deg)}
-  100%{transform:translate(0,0) rotate(0deg)}
+  0%{transform:translateX(-42%) translate(0,0) rotate(0deg)}
+  25%{transform:translateX(-42%) translate(6px,18px) rotate(-5.5deg) scale(1.04)}
+  60%{transform:translateX(-42%) translate(2px,6px) rotate(-1.8deg)}
+  100%{transform:translateX(-42%) translate(0,0) rotate(0deg)}
 }
 
-/* Realistic Reload Action Animation */
+/* Reload Action Animation */
 #gunWrap.reloading{-webkit-animation:rlanim var(--rldur,1.5s) ease-in-out;animation:rlanim var(--rldur,1.5s) ease-in-out}
 @-webkit-keyframes rlanim{
-  0%{-webkit-transform:translate(0,0) rotate(0deg)}
-  18%{-webkit-transform:translate(-18px,42px) rotate(-28deg)}
-  40%{-webkit-transform:translate(-14px,75px) rotate(-32deg)}
-  58%{-webkit-transform:translate(-12px,36px) rotate(-24deg)}
-  75%{-webkit-transform:translate(-6px,18px) rotate(-12deg) scale(1.03)}
-  86%{-webkit-transform:translate(4px,8px) rotate(4deg)}
-  100%{-webkit-transform:translate(0,0) rotate(0deg)}
+  0%{-webkit-transform:translateX(-42%) translate(0,0) rotate(0deg)}
+  18%{-webkit-transform:translateX(-42%) translate(-16px,38px) rotate(-24deg)}
+  40%{-webkit-transform:translateX(-42%) translate(-12px,68px) rotate(-28deg)}
+  58%{-webkit-transform:translateX(-42%) translate(-10px,34px) rotate(-20deg)}
+  75%{-webkit-transform:translateX(-42%) translate(-4px,16px) rotate(-10deg) scale(1.03)}
+  86%{-webkit-transform:translateX(-42%) translate(4px,6px) rotate(3deg)}
+  100%{-webkit-transform:translateX(-42%) translate(0,0) rotate(0deg)}
 }
 @keyframes rlanim{
-  0%{transform:translate(0,0) rotate(0deg)}
-  18%{transform:translate(-18px,42px) rotate(-28deg)}
-  40%{transform:translate(-14px,75px) rotate(-32deg)}
-  58%{transform:translate(-12px,36px) rotate(-24deg)}
-  75%{transform:translate(-6px,18px) rotate(-12deg) scale(1.03)}
-  86%{transform:translate(4px,8px) rotate(4deg)}
-  100%{transform:translate(0,0) rotate(0deg)}
+  0%{transform:translateX(-42%) translate(0,0) rotate(0deg)}
+  18%{transform:translateX(-42%) translate(-16px,38px) rotate(-24deg)}
+  40%{transform:translateX(-42%) translate(-12px,68px) rotate(-28deg)}
+  58%{transform:translateX(-42%) translate(-10px,34px) rotate(-20deg)}
+  75%{transform:translateX(-42%) translate(-4px,16px) rotate(-10deg) scale(1.03)}
+  86%{transform:translateX(-42%) translate(4px,6px) rotate(3deg)}
+  100%{transform:translateX(-42%) translate(0,0) rotate(0deg)}
 }
 
-/* Reloading left hand + magazine animation */
 .reload-hand{opacity:0;transform-origin:50% 50%}
 #gunWrap.reloading .reload-hand{-webkit-animation:lhand var(--rldur,1.5s) ease-in-out;animation:lhand var(--rldur,1.5s) ease-in-out}
 @-webkit-keyframes lhand{
@@ -223,7 +164,7 @@ video{background:#000}
   100%{opacity:0;transform:translate(-20px,60px)}
 }
 
-/* Explosive Bullet Tracer + Spark */
+/* Bullet Tracer + Spark + Shell */
 .bullet{position:absolute;width:6px;height:46px;margin:-23px 0 0 -3px;border-radius:3px;background:linear-gradient(#ffffff,#ffea7a 35%,#ff7b00 75%,rgba(255,60,0,0));box-shadow:0 0 12px #ffae00,0 0 22px #ff4500;-webkit-transition:all .14s linear;transition:all .14s linear;z-index:16}
 .spark{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe066 35%,#ff5e00 70%,rgba(255,0,0,0) 100%);pointer-events:none;z-index:17;-webkit-animation:spk .22s ease-out forwards;animation:spk .22s ease-out forwards}
 @-webkit-keyframes spk{0%{opacity:1;-webkit-transform:scale(.4)}50%{opacity:1;-webkit-transform:scale(1.8)}100%{opacity:0;-webkit-transform:scale(2.4)}}
@@ -259,28 +200,30 @@ video{background:#000}
 #targets button.on{background:#ff2e63;border-color:#ff2e63}
 #feed{position:absolute;left:10px;top:calc(env(safe-area-inset-top,0px) + 68px);font-size:11px;text-align:left;text-shadow:0 0 4px #000;max-width:45%;pointer-events:none;z-index:12}
 #feed div{margin:2px 0;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:8px}
-#fire{position:absolute;right:calc(env(safe-area-inset-right,0px) + 20px);bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:94px;height:94px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle,#ff6b8f,#ff2e63);color:#fff;font-size:17px;font-weight:900;letter-spacing:1px;box-shadow:0 0 22px #ff2e63;outline:none;z-index:22}
-#fire:active{-webkit-transform:scale(.92);transform:scale(.92)}
+
+/* Tactical HUD Buttons */
+#fire{position:absolute;right:calc(env(safe-area-inset-right,0px) + 22px);bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:84px;height:84px;border-radius:50%;border:2.5px solid rgba(255,255,255,.85);background:rgba(10,14,24,.48);color:#fff;font-size:15px;font-weight:900;letter-spacing:1px;box-shadow:0 0 18px rgba(0,0,0,.6);outline:none;z-index:22}
+#fire:active{-webkit-transform:scale(.92);transform:scale(.92);background:rgba(255,46,99,.55)}
 #tools{position:absolute;left:calc(env(safe-area-inset-left,0px) + 12px);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:22;display:flex;flex-wrap:wrap;gap:6px;max-width:260px}
-#tools button{margin:0;padding:8px 10px;border-radius:10px;border:1px solid #fff;background:rgba(0,0,0,.58);color:#fff;font-size:11px;font-weight:700}
+#tools button{margin:0;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.75);background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700}
 
 /* Gun selection cards with realistic logo */
-#gunGrid{max-width:600px;margin:8px auto;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:center;justify-content:center}
-.gcard{width:30%;min-width:150px;margin:1.5%;padding:10px;border:2px solid #263063;border-radius:14px;background:linear-gradient(160deg,#12183a,#090d22);text-align:left;cursor:pointer;transition:transform .12s,border-color .15s}
+#gunGrid{max-width:740px;margin:8px auto;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:center;justify-content:center}
+.gcard{width:30%;min-width:165px;margin:1.5%;padding:10px;border:2px solid #263063;border-radius:14px;background:linear-gradient(160deg,#12183a,#090d22);text-align:left;cursor:pointer;transition:transform .12s,border-color .15s}
 .gcard.on{border-color:#00e5ff;box-shadow:0 0 16px rgba(0,229,255,.5);transform:scale(1.03)}
-.gcard .gthumb{background:radial-gradient(circle at 50% 50%,rgba(0,229,255,.12),rgba(0,0,0,.35));border-radius:10px;padding:6px 4px;margin-bottom:6px;border:1px solid rgba(255,255,255,.08)}
-.gcard svg{width:100%;height:56px;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.gcard .gthumb{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.09),rgba(0,0,0,.45));border-radius:10px;padding:6px 4px;margin-bottom:6px;border:1px solid rgba(255,255,255,.1)}
+.gcard svg{width:100%;height:60px;display:block;filter:drop-shadow(0 5px 8px rgba(0,0,0,.75))}
 .gname{font-size:12px;font-weight:900;margin:2px 0 4px;color:#fff;letter-spacing:.5px}
 .gmeta{font-size:9px;color:#00e5ff;font-weight:700;margin-bottom:4px}
 .blab{font-size:9px;color:#8f98c9;margin-top:3px}
 .bar{height:5px;background:#1b2350;border-radius:3px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#00e5ff,#37ff8b)}
 
-#aim,#reload{position:absolute;width:56px;height:56px;border-radius:50%;border:3px solid #fff;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:900;outline:none;z-index:22}
-#aim{right:calc(env(safe-area-inset-right,0px) + 38px);bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
+#aim,#reload{position:absolute;width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(10,14,24,.48);color:#fff;font-size:11px;font-weight:900;outline:none;z-index:22}
+#aim{right:calc(env(safe-area-inset-right,0px) + 38px);bottom:calc(env(safe-area-inset-bottom,0px) + 122px)}
 #aim.on{background:#00e5ff;color:#000;border-color:#00e5ff}
-#reload{right:calc(env(safe-area-inset-right,0px) + 128px);bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
-#ammo{position:absolute;right:calc(env(safe-area-inset-right,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 194px);font-size:13px;font-weight:800;text-shadow:0 0 4px #000;text-align:right;pointer-events:none;z-index:22}
+#reload{right:calc(env(safe-area-inset-right,0px) + 122px);bottom:calc(env(safe-area-inset-bottom,0px) + 36px);font-size:18px}
+#ammo{position:absolute;right:calc(env(safe-area-inset-right,0px) + 16px);top:calc(env(safe-area-inset-top,0px) + 18px);font-size:13px;font-weight:900;letter-spacing:.5px;text-shadow:0 0 6px #000;text-align:right;pointer-events:none;z-index:22;background:rgba(0,0,0,.42);padding:5px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.22)}
 #robots{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;-webkit-transition:-webkit-transform .15s;transition:transform .15s;z-index:8}
 .robot{position:absolute;width:84px;height:124px;margin:-62px 0 0 -42px;-webkit-transition:filter .1s;transition:filter .1s}
 .robot .rhp{width:70px;height:7px;margin:0 auto 4px;background:#400;border:1px solid #fff;border-radius:4px;overflow:hidden}
@@ -315,7 +258,7 @@ video{background:#000}
   <!-- LOGIN PAGE -->
   <section id="login" class="screen">
     <div class="logo">LIGHT<span>WAR</span></div>
-    <p class="tag">Realistic Camera Laser Battle - Login</p>
+    <p class="tag">Realistic Handcam Laser Battle - Login</p>
     <div class="login-card">
       <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:6px">Apna Naam Daalo</div>
       <div style="font-size:12px;color:#8f98c9;margin-bottom:10px">Ye naam game me opponent ke upar dikhega</div>
@@ -379,7 +322,13 @@ video{background:#000}
         <div class="oname" id="oppName">OPPONENT</div>
         <div class="ohpwrap"><div class="ohpbar" id="oppHpBar"></div></div>
       </div>
-      <div id="cross"></div>
+      <div id="cross">
+        <span class="tick t-top"></span>
+        <span class="tick t-bot"></span>
+        <span class="tick t-left"></span>
+        <span class="tick t-right"></span>
+        <span class="tick t-dot"></span>
+      </div>
       <div id="gunWrap">
         <svg id="muzzleFlashSvg" viewBox="0 0 120 120">
           <defs>
@@ -415,7 +364,7 @@ video{background:#000}
     </div>
     <div id="ammo"></div>
     <button id="aim">AIM</button>
-    <button id="reload">RELOAD</button>
+    <button id="reload">↻</button>
     <button id="fire">FIRE</button>
     <div id="over" class="hide"></div>
     <div id="rotateHint">
@@ -445,7 +394,6 @@ var G={peer:null,isHost:false,myId:null,room:null,hostConn:null,conns:{},calls:{
  facing:'environment',players:{},order:[],st:'login',score:{red:0,blue:0},winner:null,hostId:null,
  view:'me',target:null,diff:'normal',lastFire:0,mic:true,name:'',timers:{},lastHit:{},wake:null,cdTimer:null,busy:false};
 
-/* ---------- helpers ---------- */
 var toastT,hitAlertT;
 function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(function(){t.style.display='none';},3200);}
 function showHitAlert(m){var el=$('hitAlert');el.textContent=m;el.style.display='block';clearTimeout(hitAlertT);hitAlertT=setTimeout(function(){el.style.display='none';},1600);}
@@ -459,7 +407,6 @@ function rand(n){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<n;i
 function vib(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
 function cleanName(n){n=(n||'').replace(/[<>]/g,'').replace(/^\s+|\s+$/g,'');return n.substring(0,12)||('Player'+Math.floor(Math.random()*90+10));}
 
-/* ---------- landscape lock ---------- */
 function enterLandscape(){
   try{
     var d=document.documentElement;
@@ -489,100 +436,94 @@ function checkOrientation(){
 window.addEventListener('resize',checkOrientation);
 window.addEventListener('orientationchange',checkOrientation);
 
-/* ---------- REALISTIC GUNS (Logo + First-Person Hands) ---------- */
-G.rs='login';G.gun='pistol';G.ammo=12;G.reloading=false;G.ads=false;G.autoT=null;G.wasDead=false;G.readySent=false;G.loEnd=0;
+/* ---------- REALISTIC HANDCAM WEAPONS & LOGOS ---------- */
+G.rs='login';G.gun='pistol';G.ammo=13;G.reloading=false;G.ads=false;G.autoT=null;G.wasDead=false;G.readySent=false;G.loEnd=0;
 var loT=null;
+
 var SVG_DEFS='<defs>'
-  +'<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6b7485"/><stop offset="35%" stop-color="#2e3440"/><stop offset="70%" stop-color="#191d24"/><stop offset="100%" stop-color="#0e1116"/></linearGradient>'
-  +'<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#cfd6e3"/><stop offset="50%" stop-color="#7c8594"/><stop offset="100%" stop-color="#3e4452"/></linearGradient>'
-  +'<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9c5a2c"/><stop offset="50%" stop-color="#6b3818"/><stop offset="100%" stop-color="#3d1e0c"/></linearGradient>'
-  +'<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f0be96"/><stop offset="60%" stop-color="#d4966a"/><stop offset="100%" stop-color="#a86e44"/></linearGradient>'
-  +'<linearGradient id="glove" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b4048"/><stop offset="100%" stop-color="#1a1d21"/></linearGradient>'
+  +'<linearGradient id="gunMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5d6573"/><stop offset="28%" stop-color="#292e38"/><stop offset="75%" stop-color="#14171d"/><stop offset="100%" stop-color="#090b0e"/></linearGradient>'
+  +'<linearGradient id="gunSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2c313b"/><stop offset="50%" stop-color="#5a6270"/><stop offset="100%" stop-color="#1b1f26"/></linearGradient>'
+  +'<linearGradient id="copperSight" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffbe6b"/><stop offset="55%" stop-color="#d47a2a"/><stop offset="100%" stop-color="#7c3e0d"/></linearGradient>'
+  +'<linearGradient id="woodStock" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9b5626"/><stop offset="55%" stop-color="#633212"/><stop offset="100%" stop-color="#331706"/></linearGradient>'
+  +'<linearGradient id="leatherGlove" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#2c2f35"/><stop offset="45%" stop-color="#191b1f"/><stop offset="85%" stop-color="#0d0f12"/><stop offset="100%" stop-color="#050608"/></linearGradient>'
+  +'<linearGradient id="gloveHighlight" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="rgba(255,255,255,0.22)"/><stop offset="60%" stop-color="rgba(255,255,255,0.04)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></linearGradient>'
   +'</defs>';
 
+function handcamBase(gunBody, sightAndTop, extraMag){
+  return '<g transform="translate(0,4)">'
+    +'<path d="M58,195 C64,158 76,126 98,105 C112,92 128,92 138,104 L126,145 L108,195 Z" fill="url(#leatherGlove)" stroke="#050608" stroke-width="2"/>'
+    +'<path d="M74,195 C80,162 92,134 112,112" fill="none" stroke="url(#gloveHighlight)" stroke-width="4" stroke-linecap="round"/>'
+    +gunBody
+    +sightAndTop
+    +'<path d="M122,195 C124,162 124,132 130,114 C138,96 156,96 164,116 C170,136 174,166 176,195 Z" fill="url(#leatherGlove)" stroke="#050608" stroke-width="2"/>'
+    +'<path d="M136,195 C138,166 138,140 144,122" fill="none" stroke="url(#gloveHighlight)" stroke-width="3.5" stroke-linecap="round"/>'
+    +'<path d="M104,112 C114,108 124,112 128,120" fill="none" stroke="#060709" stroke-width="1.8" stroke-linecap="round"/>'
+    +'<path d="M132,118 C142,114 154,116 160,124" fill="none" stroke="#060709" stroke-width="1.8" stroke-linecap="round"/>'
+    +'<path d="M134,132 C145,128 156,130 162,138" fill="none" stroke="#060709" stroke-width="1.8" stroke-linecap="round"/>'
+    +'<g class="reload-hand">'
+      +(extraMag||'<rect x="116" y="128" width="16" height="34" rx="2" fill="#1e232c" stroke="#000" stroke-width="1.5"/>')
+      +'<path d="M72,148 C88,132 112,136 120,156 L108,192 L62,184 Z" fill="url(#leatherGlove)" stroke="#050608" stroke-width="2"/>'
+    +'</g>'
+    +'</g>';
+}
+
 var GUNS={
- pistol:{name:'DESERT EAGLE',scopeType:'none',dmg:20,rate:330,mag:12,reload:1200,auto:false,zoom:1.4,scope:false,aim:[0.26,0.42],assist:8,cr:64,cra:28,pellets:1,spread:6,vib:35,snd:{f:3200,v:0.85,d:0.18,t:150,crack:900},
-  icon:'<path d="M22,22 L152,22 L158,34 L144,34 L144,44 L76,44 L66,74 L40,74 L52,44 L22,44 Z" fill="url(#steel)" stroke="#111" stroke-width="1.5"/><rect x="30" y="25" width="90" height="7" rx="1" fill="url(#metal)"/><rect x="134" y="18" width="10" height="4" fill="#111"/><rect x="46" y="47" width="18" height="24" rx="2" fill="#222"/>',
-  fp:'<g transform="translate(20,25)">'
-    +'<path d="M90,34 L218,34 L224,58 L206,58 L206,74 L126,74 L118,125 L82,125 L94,74 L90,74 Z" fill="url(#steel)" stroke="#111" stroke-width="2"/>'
-    +'<rect x="96" y="39" width="110" height="14" rx="2" fill="url(#metal)"/><line x1="176" y1="36" x2="176" y2="54" stroke="#111" stroke-width="2"/><line x1="184" y1="36" x2="184" y2="54" stroke="#111" stroke-width="2"/><line x1="192" y1="36" x2="192" y2="54" stroke="#111" stroke-width="2"/>'
-    +'<rect x="196" y="28" width="14" height="6" fill="#111"/><circle cx="102" cy="31" r="2.5" fill="#00e5ff"/>'
-    +'<g class="right-hand"><path d="M128,68 C156,66 178,78 182,102 L236,150 L185,175 L126,120 Z" fill="url(#skin)" stroke="#5c361e" stroke-width="2"/><path d="M124,78 L156,78 L154,92 L122,92 Z" fill="url(#glove)"/></g>'
-    +'<g class="reload-hand"><rect x="100" y="96" width="22" height="44" rx="3" fill="#252b36" stroke="#000" stroke-width="1.5"/><path d="M74,116 C90,104 114,106 122,126 L108,164 L66,148 Z" fill="url(#skin)" stroke="#5c361e" stroke-width="2"/></g>'
-    +'</g>'},
- revolver:{name:'MAGNUM .44',scopeType:'none',dmg:42,rate:650,mag:6,reload:1800,auto:false,zoom:1.4,scope:false,aim:[0.24,0.40],assist:6,cr:64,cra:26,pellets:1,spread:6,vib:60,snd:{f:2200,v:1.0,d:0.32,t:95,crack:700},
-  icon:'<rect x="64" y="26" width="96" height="11" rx="2" fill="url(#steel)" stroke="#111"/><rect x="44" y="22" width="32" height="24" rx="6" fill="url(#metal)" stroke="#111"/><line x1="52" y1="23" x2="52" y2="45" stroke="#555" stroke-width="2"/><line x1="64" y1="23" x2="64" y2="45" stroke="#555" stroke-width="2"/><path d="M44,44 L24,74 L46,74 L58,46 Z" fill="url(#wood)" stroke="#111"/>',
-  fp:'<g transform="translate(20,25)">'
-    +'<rect x="86" y="38" width="122" height="16" rx="3" fill="url(#steel)" stroke="#111" stroke-width="2"/><rect x="74" y="28" width="48" height="36" rx="9" fill="url(#metal)" stroke="#111" stroke-width="2"/>'
-    +'<line x1="88" y1="30" x2="88" y2="62" stroke="#111" stroke-width="3"/><line x1="104" y1="30" x2="104" y2="62" stroke="#111" stroke-width="3"/>'
-    +'<path d="M122,64 C156,64 166,110 176,128 L138,142 C126,116 112,86 112,64 Z" fill="url(#wood)" stroke="#2b1408" stroke-width="2"/>'
-    +'<g class="right-hand"><path d="M124,68 C160,66 184,84 190,114 L235,160 L176,178 L120,124 Z" fill="url(#skin)" stroke="#5c361e" stroke-width="2"/></g>'
-    +'<g class="reload-hand"><circle cx="98" cy="60" r="11" fill="#d4af37" stroke="#000"/><path d="M56,92 C78,76 106,82 114,104 L98,154 L52,138 Z" fill="url(#skin)" stroke="#5c361e" stroke-width="2"/></g>'
-    +'</g>'},
- smg:{name:'MP5 SMG',scopeType:'reddot',dmg:11,rate:85,mag:30,reload:1500,auto:true,zoom:1.35,scope:true,aim:[0.30,0.46],assist:10,cr:96,cra:40,pellets:1,spread:20,vib:18,snd:{f:4200,v:0.6,d:0.09,t:210,crack:1400},
-  icon:'<rect x="14" y="28" width="26" height="9" fill="#222"/><rect x="38" y="24" width="96" height="20" rx="3" fill="url(#metal)" stroke="#111"/><rect x="134" y="29" width="38" height="7" fill="#111"/><rect x="74" y="44" width="13" height="32" rx="2" fill="#222" transform="rotate(10 74 44)"/><rect x="66" y="16" width="26" height="8" rx="2" fill="#111"/><circle cx="79" cy="20" r="2" fill="#ff2e63"/>',
-  fp:'<g transform="translate(10,18)">'
-    +'<rect x="28" y="44" width="160" height="30" rx="4" fill="url(#metal)" stroke="#0e1116" stroke-width="2"/><rect x="184" y="51" width="54" height="10" fill="#1a1d24"/>'
-    +'<rect x="92" y="22" width="44" height="18" rx="4" fill="#181c24" stroke="#444" stroke-width="1.5"/><circle cx="114" cy="31" r="4" fill="#ff2e63"/>'
-    +'<path d="M88,74 L106,74 L98,136 L78,134 Z" fill="#222831" stroke="#000" stroke-width="2"/>'
-    +'<g class="right-hand"><path d="M136,74 C166,72 192,88 198,118 L244,162 L188,180 L132,126 Z" fill="url(#glove)" stroke="#111" stroke-width="2"/></g>'
-    +'<g class="reload-hand"><path d="M88,82 L106,82 L98,142 L78,140 Z" fill="#1d222a" stroke="#00e5ff" stroke-width="1"/><path d="M52,102 C72,88 100,90 108,112 L94,164 L48,148 Z" fill="url(#skin)" stroke="#5c361e" stroke-width="2"/></g>'
-    +'</g>'},
- ar:{name:'M4A1 RIFLE',scopeType:'holo',dmg:17,rate:125,mag:30,reload:1850,auto:true,zoom:1.8,scope:true,aim:[0.26,0.42],assist:6,cr:78,cra:30,pellets:1,spread:12,vib:26,snd:{f:2900,v:0.8,d:0.15,t:135,crack:1100},
-  icon:'<polygon points="8,26 42,26 42,46 14,52" fill="#222" stroke="#111"/><rect x="42" y="24" width="90" height="17" rx="2" fill="url(#metal)" stroke="#111"/><rect x="132" y="29" width="46" height="6" fill="#111"/><path d="M98,41 L114,41 L120,76 L104,76 Z" fill="#222" transform="rotate(8 106 41)"/><rect x="68" y="15" width="32" height="9" rx="2" fill="#111"/><circle cx="84" cy="19.5" r="2.2" fill="#ff2e63"/>',
-  fp:'<g transform="translate(8,16)">'
-    +'<rect x="20" y="42" width="166" height="28" rx="3" fill="url(#metal)" stroke="#0e1116" stroke-width="2"/>'
-    +'<rect x="186" y="49" width="58" height="10" fill="#181c24"/><rect x="110" y="44" width="60" height="24" rx="2" fill="#262c36"/>'
-    +'<rect x="78" y="18" width="46" height="20" rx="3" fill="#141820" stroke="#555" stroke-width="1.5"/><circle cx="101" cy="28" r="5" fill="none" stroke="#ff2e63" stroke-width="2"/>'
-    +'<path d="M108,70 L128,70 L138,136 L114,136 Z" fill="#22272e" stroke="#000" stroke-width="2"/>'
-    +'<g class="right-hand"><path d="M144,72 C174,70 202,88 208,118 L250,164 L194,182 L138,128 Z" fill="url(#glove)" stroke="#111" stroke-width="2"/></g>'
-    +'<g class="reload-hand"><path d="M106,80 L126,80 L136,142 L112,142 Z" fill="#1b2026" stroke="#ffae00" stroke-width="1"/><path d="M58,108 C80,92 110,94 118,116 L104,166 L54,150 Z" fill="url(#skin)" stroke="#5c361e" stroke-width="2"/></g>'
-    +'</g>'},
- shotgun:{name:'SPAS-12 SHOTGUN',scopeType:'none',dmg:52,rate:920,mag:6,reload:2200,auto:false,zoom:1.25,scope:false,aim:[0.46,0.62],assist:24,cr:130,cra:70,pellets:6,spread:90,vib:85,snd:{f:1600,v:1.0,d:0.4,t:70,crack:600},
-  icon:'<polygon points="8,32 48,26 48,46 14,56" fill="url(#wood)" stroke="#111"/><rect x="48" y="24" width="128" height="9" rx="2" fill="url(#steel)" stroke="#111"/><rect x="48" y="36" width="96" height="8" rx="2" fill="url(#metal)"/><rect x="88" y="35" width="42" height="12" rx="3" fill="#222" stroke="#111"/>',
-  fp:'<g transform="translate(8,22)">'
-    +'<rect x="20" y="36" width="198" height="14" rx="2" fill="url(#steel)" stroke="#111" stroke-width="2"/>'
-    +'<rect x="20" y="52" width="160" height="12" rx="2" fill="url(#metal)" stroke="#111" stroke-width="2"/>'
-    +'<rect x="92" y="48" width="64" height="22" rx="4" fill="#1f2329" stroke="#000" stroke-width="2"/>'
-    +'<path d="M168,62 L240,86 L230,116 L154,84 Z" fill="url(#wood)" stroke="#2b1408" stroke-width="2"/>'
-    +'<g class="right-hand"><path d="M148,68 C178,66 204,84 210,116 L252,162 L196,178 L142,126 Z" fill="url(#glove)" stroke="#111" stroke-width="2"/></g>'
-    +'<g class="reload-hand"><rect x="98" y="74" width="14" height="24" rx="3" fill="#d92b3a" stroke="#fff"/><path d="M58,92 C78,76 108,80 116,104 L100,154 L54,138 Z" fill="url(#skin)" stroke="#5c361e" stroke-width="2"/></g>'
-    +'</g>'},
- sniper:{name:'AWM SNIPER',scopeType:'sniper',dmg:75,rate:1280,mag:5,reload:2500,auto:false,zoom:3.6,scope:true,aim:[0.12,0.20],assist:0,cr:60,cra:18,pellets:1,spread:2,vib:95,snd:{f:1300,v:1.0,d:0.55,t:62,crack:520},
-  icon:'<polygon points="4,30 44,30 44,48 12,56" fill="#2c3e2e" stroke="#111"/><rect x="44" y="29" width="128" height="8" rx="2" fill="url(#steel)" stroke="#111"/><rect x="64" y="10" width="56" height="12" rx="6" fill="#181c24" stroke="#444"/><rect x="74" y="22" width="5" height="7" fill="#111"/><rect x="106" y="22" width="5" height="7" fill="#111"/><rect x="70" y="37" width="18" height="26" fill="#222"/>',
-  fp:'<g transform="translate(6,16)">'
-    +'<rect x="18" y="48" width="222" height="14" rx="2" fill="url(#steel)" stroke="#111" stroke-width="2"/>'
-    +'<rect x="60" y="44" width="124" height="24" rx="4" fill="#2f4232" stroke="#111" stroke-width="2"/>'
-    +'<rect x="72" y="10" width="96" height="24" rx="10" fill="#15181f" stroke="#555" stroke-width="2"/>'
-    +'<circle cx="76" cy="22" r="9" fill="#0d2438" stroke="#00e5ff" stroke-width="1.5"/>'
-    +'<rect x="92" y="34" width="8" height="12" fill="#111"/><rect x="142" y="34" width="8" height="12" fill="#111"/>'
-    +'<g class="right-hand"><path d="M150,68 C180,66 208,84 214,116 L254,162 L198,180 L144,126 Z" fill="url(#glove)" stroke="#111" stroke-width="2"/></g>'
-    +'<g class="reload-hand"><rect x="100" y="72" width="28" height="36" rx="2" fill="#222" stroke="#000"/><path d="M62,102 C82,86 112,88 120,112 L106,162 L58,146 Z" fill="url(#skin)" stroke="#5c361e" stroke-width="2"/></g>'
-    +'</g>'}
+ pistol:{name:'G19 TACTICAL',scopeType:'none',dmg:20,rate:260,mag:13,reload:1200,auto:false,zoom:1.4,scope:false,aim:[0.26,0.42],assist:8,cr:54,cra:26,pellets:1,spread:6,vib:38,snd:{f:3200,v:0.88,d:0.18,t:150,crack:950},
+  icon:'<path d="M16,24 L154,24 L160,36 L142,36 L142,46 L72,46 L60,74 L36,74 L48,46 L16,46 Z" fill="url(#gunMetal)" stroke="#090b0e" stroke-width="2"/><rect x="26" y="27" width="102" height="6" rx="1" fill="url(#gunSteel)"/><rect x="136" y="18" width="10" height="6" rx="1" fill="url(#copperSight)"/><rect x="22" y="19" width="14" height="5" fill="#1c2026"/><rect x="44" y="48" width="16" height="24" rx="2" fill="#181b20"/>',
+  fp:handcamBase(
+    '<rect x="108" y="34" width="28" height="86" rx="4" fill="url(#gunMetal)" stroke="#07080a" stroke-width="2"/><rect x="113" y="38" width="18" height="78" rx="2" fill="url(#gunSteel)" opacity="0.55"/><line x1="110" y1="98" x2="134" y2="98" stroke="#090b0e" stroke-width="2"/><line x1="110" y1="104" x2="134" y2="104" stroke="#090b0e" stroke-width="2"/><line x1="110" y1="110" x2="134" y2="110" stroke="#090b0e" stroke-width="2"/>',
+    '<rect x="118" y="28" width="8" height="10" rx="1.5" fill="url(#copperSight)" stroke="#3b1d05" stroke-width="1"/><rect x="108" y="88" width="6" height="8" rx="1" fill="#1b1f26"/><rect x="130" y="88" width="6" height="8" rx="1" fill="#1b1f26"/>'
+  )},
+ smg:{name:'MP5K SMG',scopeType:'reddot',dmg:12,rate:85,mag:30,reload:1500,auto:true,zoom:1.35,scope:true,aim:[0.30,0.46],assist:10,cr:72,cra:34,pellets:1,spread:18,vib:20,snd:{f:4200,v:0.68,d:0.09,t:210,crack:1400},
+  icon:'<rect x="10" y="28" width="24" height="9" fill="#181c22"/><rect x="34" y="23" width="102" height="22" rx="3" fill="url(#gunMetal)" stroke="#090b0e" stroke-width="2"/><rect x="136" y="29" width="34" height="8" fill="url(#gunSteel)"/><path d="M74,45 L92,45 L84,75 L66,73 Z" fill="#1a1e24" stroke="#090b0e"/><rect x="68" y="15" width="26" height="8" rx="2" fill="#1a1f28"/><circle cx="81" cy="19" r="2.2" fill="#ff2e63"/>',
+  fp:handcamBase(
+    '<rect x="103" y="26" width="38" height="98" rx="5" fill="url(#gunMetal)" stroke="#07080a" stroke-width="2"/><rect x="109" y="34" width="26" height="82" rx="2" fill="#12151b"/><rect x="118" y="22" width="8" height="104" rx="2" fill="url(#gunSteel)" opacity="0.6"/>',
+    '<rect x="108" y="14" width="28" height="14" rx="3" fill="#141820" stroke="#4a5262" stroke-width="1.5"/><circle cx="122" cy="21" r="3" fill="#ff2e63"/><rect x="119" y="106" width="6" height="9" rx="1" fill="url(#copperSight)"/>'
+  )},
+ smg2:{name:'VECTOR .45 SMG',scopeType:'holo',dmg:15,rate:75,mag:25,reload:1600,auto:true,zoom:1.45,scope:true,aim:[0.28,0.44],assist:9,cr:68,cra:32,pellets:1,spread:15,vib:22,snd:{f:3900,v:0.74,d:0.1,t:195,crack:1300},
+  icon:'<path d="M12,26 L44,26 L44,44 L16,52 Z" fill="#1b2028"/><rect x="44" y="22" width="96" height="24" rx="3" fill="url(#gunMetal)" stroke="#090b0e" stroke-width="2"/><rect x="140" y="29" width="28" height="7" fill="#111"/><rect x="82" y="46" width="12" height="28" rx="2" fill="#171a20"/><rect x="74" y="14" width="32" height="8" rx="2" fill="#161b24"/><circle cx="90" cy="18" r="2.2" fill="#00e5ff"/>',
+  fp:handcamBase(
+    '<path d="M100,28 L144,28 L148,122 L96,122 Z" fill="url(#gunMetal)" stroke="#07080a" stroke-width="2"/><rect x="106" y="42" width="32" height="72" rx="3" fill="#101318" stroke="#363d4a" stroke-width="1.2"/>',
+    '<rect x="106" y="14" width="32" height="15" rx="3" fill="#12161f" stroke="#5b6578" stroke-width="1.5"/><circle cx="122" cy="21.5" r="4.5" fill="none" stroke="#ff2e63" stroke-width="1.5"/><circle cx="122" cy="21.5" r="1.5" fill="#ff2e63"/>'
+  )},
+ ar:{name:'M4A1 CARBINE',scopeType:'holo',dmg:18,rate:120,mag:30,reload:1850,auto:true,zoom:1.8,scope:true,aim:[0.26,0.42],assist:6,cr:64,cra:28,pellets:1,spread:11,vib:28,snd:{f:2900,v:0.84,d:0.15,t:140,crack:1120},
+  icon:'<polygon points="8,26 42,26 42,46 14,52" fill="#1d222a" stroke="#090b0e"/><rect x="42" y="24" width="90" height="17" rx="2" fill="url(#gunMetal)" stroke="#090b0e" stroke-width="2"/><rect x="132" y="29" width="42" height="6" fill="url(#gunSteel)"/><path d="M98,41 L114,41 L120,74 L104,74 Z" fill="#181c22" transform="rotate(8 106 41)"/><rect x="68" y="15" width="32" height="9" rx="2" fill="#141820"/><circle cx="84" cy="19.5" r="2.2" fill="#ff2e63"/>',
+  fp:handcamBase(
+    '<rect x="105" y="20" width="34" height="106" rx="4" fill="url(#gunMetal)" stroke="#07080a" stroke-width="2"/><rect x="111" y="26" width="22" height="94" rx="2" fill="#13171e"/><line x1="106" y1="44" x2="138" y2="44" stroke="#454e5e" stroke-width="1.5"/><line x1="106" y1="64" x2="138" y2="64" stroke="#454e5e" stroke-width="1.5"/>',
+    '<rect x="108" y="10" width="28" height="14" rx="2" fill="#151922" stroke="#5b6578" stroke-width="1.5"/><circle cx="122" cy="17" r="4" fill="none" stroke="#ff2e63" stroke-width="1.5"/><rect x="119" y="108" width="6" height="8" rx="1" fill="url(#copperSight)"/>'
+  )},
+ shotgun:{name:'SPAS-12 SHOTGUN',scopeType:'none',dmg:52,rate:900,mag:6,reload:2200,auto:false,zoom:1.25,scope:false,aim:[0.46,0.62],assist:24,cr:108,cra:60,pellets:6,spread:85,vib:85,snd:{f:1600,v:1.0,d:0.4,t:70,crack:600},
+  icon:'<polygon points="8,32 48,26 48,46 14,56" fill="url(#woodStock)" stroke="#090b0e"/><rect x="48" y="24" width="124" height="9" rx="2" fill="url(#gunSteel)" stroke="#090b0e"/><rect x="48" y="36" width="96" height="8" rx="2" fill="url(#gunMetal)"/><rect x="88" y="35" width="42" height="12" rx="3" fill="#181c22" stroke="#090b0e"/>',
+  fp:handcamBase(
+    '<rect x="102" y="22" width="40" height="104" rx="4" fill="url(#gunMetal)" stroke="#07080a" stroke-width="2"/><rect x="116" y="16" width="12" height="110" rx="3" fill="url(#gunSteel)"/><rect x="105" y="72" width="34" height="44" rx="5" fill="#181c22" stroke="#090b0e" stroke-width="1.5"/>',
+    '<rect x="119" y="14" width="6" height="9" rx="1" fill="url(#copperSight)"/>'
+  )},
+ sniper:{name:'AWM SNIPER',scopeType:'sniper',dmg:75,rate:1260,mag:5,reload:2500,auto:false,zoom:3.6,scope:true,aim:[0.12,0.20],assist:0,cr:52,cra:18,pellets:1,spread:2,vib:95,snd:{f:1300,v:1.0,d:0.55,t:62,crack:520},
+  icon:'<polygon points="4,30 44,30 44,48 12,56" fill="#2c3e2e" stroke="#090b0e"/><rect x="44" y="29" width="126" height="8" rx="2" fill="url(#gunSteel)" stroke="#090b0e"/><rect x="64" y="10" width="56" height="12" rx="6" fill="#151922" stroke="#5b6578"/><rect x="74" y="22" width="5" height="7" fill="#111"/><rect x="106" y="22" width="5" height="7" fill="#111"/><rect x="70" y="37" width="18" height="26" fill="#1b2028"/>',
+  fp:handcamBase(
+    '<rect x="108" y="18" width="28" height="108" rx="3" fill="#29382b" stroke="#07080a" stroke-width="2"/><rect x="117" y="12" width="10" height="114" rx="2" fill="url(#gunSteel)"/>',
+    '<rect x="111" y="24" width="22" height="58" rx="9" fill="#12161e" stroke="#626c7e" stroke-width="2"/><circle cx="122" cy="28" r="7" fill="#0d263b" stroke="#00e5ff" stroke-width="1.2"/>'
+  )}
 };
-var GORDER=['pistol','revolver','smg','ar','shotgun','sniper'];
+var GORDER=['pistol','smg','smg2','ar','shotgun','sniper'];
 function gun(){return GUNS[G.gun]||GUNS.pistol;}
 function gunIconSvg(id){return '<svg viewBox="0 0 180 84" xmlns="http://www.w3.org/2000/svg">'+SVG_DEFS+GUNS[id].icon+'</svg>';}
-function gunFpSvg(id){return '<svg viewBox="0 0 260 190" xmlns="http://www.w3.org/2000/svg">'+SVG_DEFS+GUNS[id].fp+'</svg>';}
+function gunFpSvg(id){return '<svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">'+SVG_DEFS+GUNS[id].fp+'</svg>';}
 
-/* ---------- REALISTIC GUNSHOT SOUND (Punchy Noise + Bass + Crack) ---------- */
 var nbuf=null;
 function shotSound(g,v){
   var a=aud();if(!a)return;
   try{
     if(!nbuf){nbuf=a.createBuffer(1,Math.floor(a.sampleRate*0.8),a.sampleRate);var d=nbuf.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
     var now=a.currentTime;
-    // 1. Muzzle blast noise
     var s=a.createBufferSource(),f=a.createBiquadFilter(),gn=a.createGain();
     s.buffer=nbuf;f.type='bandpass';f.frequency.setValueAtTime(g.snd.f,now);f.frequency.exponentialRampToValueAtTime(180,now+g.snd.d);f.Q.value=0.9;
     gn.gain.setValueAtTime(g.snd.v*v*1.2,now);gn.gain.exponentialRampToValueAtTime(0.001,now+g.snd.d);
     s.connect(f);f.connect(gn);gn.connect(a.destination);s.start(now);s.stop(now+g.snd.d);
-    // 2. Supersonic crack
     var s2=a.createBufferSource(),f2=a.createBiquadFilter(),g2=a.createGain();
     s2.buffer=nbuf;f2.type='highpass';f2.frequency.value=g.snd.crack||900;
     g2.gain.setValueAtTime(0.55*v,now);g2.gain.exponentialRampToValueAtTime(0.001,now+0.06);
     s2.connect(f2);f2.connect(g2);g2.connect(a.destination);s2.start(now);s2.stop(now+0.065);
-    // 3. Low chest-thump punch
     var o=a.createOscillator(),go=a.createGain();
     o.type='triangle';o.frequency.setValueAtTime(g.snd.t,now);o.frequency.exponentialRampToValueAtTime(28,now+Math.min(0.18,g.snd.d));
     go.gain.setValueAtTime(0.7*v,now);go.gain.exponentialRampToValueAtTime(0.001,now+Math.min(0.2,g.snd.d));
@@ -590,12 +531,10 @@ function shotSound(g,v){
   }catch(e){}
 }
 
-/* ---------- audio ---------- */
 var ac;
 function aud(){if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(C){try{ac=new C();}catch(e){}}}if(ac&&ac.state==='suspended'){try{ac.resume();}catch(e){}}return ac;}
 function beep(f1,f2,dur,type,vol){var a=aud();if(!a)return;try{var o=a.createOscillator(),g=a.createGain();o.type=type||'sawtooth';o.frequency.setValueAtTime(f1,a.currentTime);o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+dur);g.gain.setValueAtTime(vol||0.15,a.currentTime);g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+dur);o.connect(g);g.connect(a.destination);o.start(0);o.stop(a.currentTime+dur);}catch(e){}}
 
-/* ---------- compatibility checks ---------- */
 (function compat(){
   var ua=navigator.userAgent||'';
   var hasGUM=!!((navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||navigator.getUserMedia||navigator.webkitGetUserMedia||navigator.mozGetUserMedia);
@@ -609,7 +548,6 @@ var sp=null;try{sp=new URLSearchParams(location.search).get('room');}catch(e){}
 if(sp){$('codeIn').value=String(sp).toUpperCase().substring(0,5);}
 try{var sn=localStorage.getItem('lw_name');if(sn)$('loginName').value=sn;}catch(e){}
 
-/* ---------- login ---------- */
 function doLogin(){
   G.name=cleanName($('loginName').value);
   try{localStorage.setItem('lw_name',G.name);}catch(e){}
@@ -620,7 +558,6 @@ $('btnLogin').onclick=doLogin;
 $('loginName').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
 $('btnLogout').onclick=function(){G.st='login';show('login');};
 
-/* ---------- camera ---------- */
 function getMedia(c){
   if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)return navigator.mediaDevices.getUserMedia(c);
   var g=navigator.getUserMedia||navigator.webkitGetUserMedia||navigator.mozGetUserMedia;
@@ -635,7 +572,6 @@ function startCamera(cb){
   .catch(function(){G.busy=false;toast('Camera blocked or not found. Allow camera permission and use HTTPS.');});
 }
 
-/* ---------- network setup ---------- */
 function loadPeerLib(cb){
   if(window.Peer)return cb(true);
   var urls=['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];
@@ -723,7 +659,6 @@ function joinRoom(){
   });
 }
 
-/* ---------- host logic ---------- */
 function teamCount(t){var n=0;for(var k in G.players){if(G.players[k].team===t)n++;}return n;}
 function listPlayers(){var a=[];for(var i=0;i<G.order.length;i++){if(G.players[G.order[i]])a.push(G.players[G.order[i]]);}return a;}
 function hostBroadcast(obj){for(var k in G.conns){try{G.conns[k].send(obj);}catch(e){}}clientHandle(obj);}
@@ -781,7 +716,6 @@ function hostBegin(){if(G.st!=='loadout')return;clearTimeout(G.timers.lo);G.st='
 function hostEnd(team){G.st='end';G.winner=team;clearTimers();hostSync();}
 function hostLobby(){G.st='lobby';resetStats();clearTimers();hostSync();}
 
-/* ---------- client logic ---------- */
 function clientHandle(m){
   if(!m||!m.t)return;
   if(m.t==='welcome'){G.myId=m.you;}
@@ -856,7 +790,6 @@ function showEnd(){
   beep(won?600:200,won?1200:80,0.6,'triangle',0.2);
 }
 
-/* ---------- rendering ---------- */
 function renderLobby(){
   $('roomCode').textContent=G.room||'-----';var l=listPlayers();$('pcount').textContent=l.length;var box=$('plist');box.innerHTML='';
   for(var i=0;i<l.length;i++){(function(p){
@@ -904,7 +837,6 @@ function updateMain(){
   applyZoom();
 }
 
-/* ---------- firing & hit detection ---------- */
 var dc=document.createElement('canvas');dc.width=160;dc.height=120;var dctx=dc.getContext('2d');var fd=null;
 function skinRatio(aw,ah){
   var bw=Math.round(160*aw),bh=Math.round(120*ah),bx=Math.round((160-bw)/2),by=Math.round((120-bh)/2);
@@ -960,7 +892,6 @@ function reload(){
   G.reloading=true;updateAmmo();
   var gw=$('gunWrap');gw.style.setProperty('--rldur',(g.reload/1000)+'s');
   gw.classList.remove('reloading');void gw.offsetWidth;gw.classList.add('reloading');
-  // Realistic mag-out, mag-in, slide-rack sound effects
   beep(420,160,0.08,'square',0.12);
   setTimeout(function(){beep(190,110,0.07,'sawtooth',0.14);},g.reload*0.32);
   setTimeout(function(){beep(320,620,0.09,'square',0.16);},g.reload*0.62);
@@ -970,19 +901,18 @@ function reload(){
     gw.classList.remove('reloading');
   },g.reload);
 }
-function updateAmmo(){var g=gun();$('ammo').textContent=g.name+'   '+(G.reloading?'RELOADING...':G.ammo+' / '+g.mag);}
+function updateAmmo(){var g=gun();$('ammo').textContent=(G.reloading?'RELOADING...':G.ammo+' / '+g.mag)+'  |  '+g.name;}
 function muzzle(g){
   retrigger($('flash'));
   var gw=$('gunWrap');gw.classList.remove('rc');void gw.offsetWidth;gw.classList.add('rc');
   var mf=$('muzzleFlashSvg');mf.classList.remove('boom');void mf.offsetWidth;mf.classList.add('boom');
-  // Eject brass shell casing
   var sh=document.createElement('div');sh.className='shell';
   sh.style.right='34%';sh.style.bottom='28%';
   $('dmgs').appendChild(sh);setTimeout(function(){if(sh.parentNode)sh.parentNode.removeChild(sh);},560);
   for(var i=0;i<g.pellets;i++)bullet(g.spread);
 }
 function bullet(sp){
-  var w=window.innerWidth,h=window.innerHeight,sx=w*0.58,sy=h*0.76;
+  var w=window.innerWidth,h=window.innerHeight,sx=w*0.54,sy=h*0.72;
   var ex=w/2+(Math.random()-0.5)*sp,ey=h/2+(Math.random()-0.5)*sp;
   var ang=Math.atan2(ex-sx,sy-ey)*180/Math.PI;
   var d=document.createElement('div');d.className='bullet';
@@ -1025,7 +955,6 @@ function initWeapon(){
 function fireDown(){aud();fire();var g=gun();clearInterval(G.autoT);if(g.auto){G.autoT=setInterval(fire,Math.max(40,Math.round(g.rate*0.9)));}}
 function fireUp(){clearInterval(G.autoT);}
 
-/* ---------- weapon select with realistic logo ---------- */
 function bar(l,v){return '<div class="blab">'+l+'</div><div class="bar"><i style="width:'+Math.round(v*100)+'%"></i></div>';}
 function buildGrid(){
   var box=$('gunGrid');box.innerHTML='';
@@ -1055,7 +984,6 @@ function updLo(){
 }
 function renderGunSel(){updLo();}
 
-/* ---------- solo vs robots ---------- */
 var raf=window.requestAnimationFrame||window.webkitRequestAnimationFrame||function(f){return setTimeout(function(){f(Date.now());},33);};
 var S={wave:0,robots:[],kills:0,score:0,hp:100,over:false,last:0,nid:0,loop:0};
 function floatDmg(txt,x,y,color,size){
@@ -1147,7 +1075,6 @@ function soloOver(){
   beep(300,50,0.8,'sawtooth',0.25);
 }
 
-/* ---------- controls ---------- */
 function switchCam(){
   if(!G.local)return;var nf=G.facing==='environment'?'user':'environment';
   var old=G.local.getVideoTracks()[0];if(old){old.stop();G.local.removeTrack(old);}
@@ -1170,7 +1097,6 @@ function shareLink(){
   else{var a=document.createElement('textarea');a.value=url;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Link copied');}catch(e){toast(url);}document.body.removeChild(a);}
 }
 
-/* ---------- events ---------- */
 $('btnCreate').onclick=createRoom;$('btnJoin').onclick=joinRoom;$('btnSolo').onclick=soloStart;
 $('btnExit').onclick=function(){location.href=location.pathname;};$('btnCopy').onclick=copyCode;$('btnShare').onclick=shareLink;
 $('btnStart').onclick=function(){aud();enterLandscape();hostStart();};$('btnLeave').onclick=function(){location.href=location.pathname;};
