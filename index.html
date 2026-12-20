@@ -7,7 +7,38 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Light War - Tactical Handcam Laser Battle</title>
-<style>
+/* ===== REALISTIC PATCH CSS ===== */
+@keyframes idlesway{0%,100%{transform:translateX(-42%) translate(0,0)}50%{transform:translateX(-42%) translate(2px,-4px) rotate(.4deg)}}
+#gunWrap{animation:idlesway 3.4s ease-in-out infinite}
+#gunview svg{filter:drop-shadow(0 16px 18px rgba(0,0,0,.9))}
+
+/* scopes */
+#scope.reddot .rdframe,#scope.holo .rdframe{border:7px solid #0c0e12;border-top-width:12px;border-bottom-width:12px;
+ background:linear-gradient(135deg,rgba(150,210,255,.16),rgba(150,210,255,0) 45%,rgba(255,255,255,.06));
+ box-shadow:0 0 0 2px #3a414e,0 6px 18px rgba(0,0,0,.7),inset 0 0 22px rgba(0,0,0,.7)}
+#scope.sniper .mil{width:54vmin;height:54vmin;margin:-27vmin 0 0 -27vmin;border:0;border-radius:50%;
+ background:linear-gradient(#000,#000) center/1.5px 100% no-repeat,linear-gradient(#000,#000) center/100% 1.5px no-repeat,
+ linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,0) 35%);
+ box-shadow:inset 0 0 0 .7vmin #2a2f38,inset 0 0 36px 10px rgba(0,0,0,.6)}
+#scope.sniper .mil:before{content:"";position:absolute;left:10%;right:10%;top:50%;height:6px;margin-top:-3px;
+ background:radial-gradient(circle,#000 0 1.6px,transparent 2.2px) 0 0/4vmin 6px repeat-x}
+#scope.sniper .mil:after{content:"";position:absolute;top:10%;bottom:10%;left:50%;width:6px;margin-left:-3px;
+ background:radial-gradient(circle,#000 0 1.6px,transparent 2.2px) 0 0/6px 4vmin repeat-y}
+
+/* drones */
+.robot{width:124px;height:96px;margin:-48px 0 0 -62px}
+.robot svg{display:block;width:124px;height:78px;overflow:visible;filter:drop-shadow(0 10px 8px rgba(0,0,0,.5))}
+.robot .rot ellipse.blur{animation:rflick .09s linear infinite}
+.robot .rot ellipse.blade{stroke-dasharray:18 14;animation:rspin .22s linear infinite}
+@keyframes rflick{0%{opacity:.6}50%{opacity:.3}100%{opacity:.6}}
+@keyframes rspin{to{stroke-dashoffset:-64}}
+.robot.charge{animation:none!important}
+.robot.charge svg{animation:dshake .09s infinite}
+@keyframes dshake{0%{margin-left:-3px}50%{margin-left:3px}100%{margin-left:-3px}}
+.robot .lens{fill:#ff3b3b}
+.robot.charge .lens{fill:#fff;filter:drop-shadow(0 0 6px #ff3b3b)}
+.dtrace{position:absolute;height:3px;transform-origin:0 50%;background:linear-gradient(90deg,#fff,#ff3b3b 30%,rgba(255,60,60,0));
+ box-shadow:0 0 8px #ff3b3b;animation:fl .18s ease-out forwards;z-index:18} <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{margin:0;padding:0;height:100%;background:#05060f;color:#e8ecff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
 #app{position:fixed;top:0;left:0;right:0;bottom:0}
